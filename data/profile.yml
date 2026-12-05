@@ -100,5 +100,5 @@ goatcounter: "jalvarezsolas"
 # Public link of a SACO (saco.csic.es) folder shared with "Allow upload and editing" and a password.
 # Never put the password here: this file is public. Give it to people separately.
 share:
-  link: ""
+  link: "https://saco.csic.es/s/J6Z2QAnbDX8A7J9"
   expires: ""          # optional, e.g. "31/03/2027", shown on the page
