@@ -220,6 +220,7 @@ def main():
         has_theses=bool(training.get("tesis") or training.get("en_curso")), root="",
         giscus=profile.get("giscus"),
         goatcounter=profile.get("goatcounter"),
+        share=profile.get("share"),
     )
 
     if OUT.exists():
@@ -237,6 +238,7 @@ def main():
         pages["talks.html"] = dict(page="talks", talks=talks)
     # hidden statistics page: not linked anywhere, not indexed by search engines
     pages["counter.html"] = dict(page="counter", posts=posts)
+    pages["share.html"] = dict(page="share")
     if training.get("tesis") or training.get("en_curso"):
         pages["theses.html"] = dict(page="theses", theses=training.get("tesis", []),
                                     ongoing=training.get("en_curso", []))

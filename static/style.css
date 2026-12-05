@@ -218,3 +218,5 @@ article.post img { max-width: 100%; height: auto; border-radius: 4px; }
 table.counts { border-collapse: collapse; width: 100%; font-family: "Inter", system-ui, sans-serif; font-size: 0.95rem; }
 table.counts th, table.counts td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--rule); }
 table.counts td:last-child, table.counts th:last-child { text-align: right; }
+a.button.big { font-size: 1.05rem; padding: 8px 18px; background: var(--accent); color: #fff; border-color: var(--accent); }
+a.button.big:hover { opacity: 0.9; background: var(--accent); }

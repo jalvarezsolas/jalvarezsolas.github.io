@@ -95,3 +95,10 @@ giscus:
 # The code you chose when signing up at goatcounter.com (the part before .goatcounter.com).
 # Leave empty to switch counting off. Statistics: /counter.html (unlisted) and the GoatCounter dashboard.
 goatcounter: "jalvarezsolas"
+
+# ---------- File sharing page (/share.html, unlisted) ----------
+# Public link of a SACO (saco.csic.es) folder shared with "Allow upload and editing" and a password.
+# Never put the password here: this file is public. Give it to people separately.
+share:
+  link: ""
+  expires: ""          # optional, e.g. "31/03/2027", shown on the page

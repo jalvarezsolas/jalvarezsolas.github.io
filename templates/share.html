@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Shared files – {% endblock %}
+{% block head %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block content %}
+  <h1>Shared files</h1>
+  {% if not (share and share.link) %}
+  <p class="todo">The shared folder is not configured yet: set <code>share.link</code> in data/profile.yml.</p>
+  {% else %}
+  <p>This page gives access to a folder I share with collaborators on SACO, the secure storage
+    service of the Spanish National Research Council (CSIC). The files are stored on CSIC servers,
+    not on this website.</p>
+
+  <p><a class="button big" href="{{ share.link }}" target="_blank" rel="noopener">Open the shared folder →</a></p>
+  <p class="summary">You will be asked for the password I sent you.
+    {% if share.expires %}The link works until {{ share.expires }}.{% endif %}</p>
+
+  <h2>How to use it</h2>
+  <dl class="research">
+    <dt>Download</dt>
+    <dd>Click a file, or tick several and choose <em>Download</em>.</dd>
+    <dt>Upload</dt>
+    <dd>Drag files from your computer onto the folder window, or use the <em>+</em> / <em>Upload</em> button.
+      Please put your name or initials at the start of the file name.</dd>
+    <dt>Leave a note</dt>
+    <dd>Open <code>NOTES.md</code> in the folder and add a line at the end, with your name and the date.
+      It works like a shared notepad and is saved automatically. If it does not open for editing,
+      upload a short text file instead (e.g. <code>2026-12-05_Name_note.txt</code>).</dd>
+  </dl>
+
+  <p class="cta">Everyone who has the password can see, download and change all the files in this folder.
+    Please do not share the link or the password, and do not upload anything you would not want the
+    other people in the group to see.</p>
+
+  <h2>Archivos compartidos (resumen en español)</h2>
+  <p>Pulse <a href="{{ share.link }}" target="_blank" rel="noopener">abrir la carpeta compartida</a> e introduzca
+    la contraseña que le he enviado. Puede descargar archivos, subirlos arrastrándolos a la ventana (añada
+    su nombre o iniciales al nombre del archivo) y dejar una nota en <code>NOTES.md</code>. Todas las personas
+    con la contraseña ven todos los archivos.</p>
+  {% endif %}
+{% endblock %}
