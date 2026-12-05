@@ -8,6 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ root }}style.css">
+  {% if goatcounter and page != 'counter' %}
+  <!-- Visitor statistics: GoatCounter (no cookies, no personal data) -->
+  <script data-goatcounter="https://{{ goatcounter }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  {% endif %}
+  {% block head %}{% endblock %}
 </head>
 <body>
 

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Visitors – {% endblock %}
+{% block head %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block content %}
+  <h1>Visitors</h1>
+  {% if not goatcounter %}
+  <p class="todo">Counting is not switched on yet: set <code>goatcounter</code> in data/profile.yml.</p>
+  {% else %}
+  <p class="summary">Page views counted by GoatCounter since counting started.
+    Details (dates, countries, referrers, browsers) in the
+    <a href="https://{{ goatcounter }}.goatcounter.com">GoatCounter dashboard</a>.</p>
+
+  <p class="big-number"><span id="total">…</span> <span class="muted">visitors in total</span></p>
+
+  <table class="counts">
+    <thead><tr><th>Page</th><th>Visitors</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <script>
+  (function () {
+    var base = 'https://{{ goatcounter }}.goatcounter.com/counter/';
+    var pages = [
+      ['Home', ['/', '/index.html']],
+      ['Publications', ['/publications.html']],
+      ['Projects', ['/projects.html']],
+      ['Talks', ['/talks.html']],
+      ['Theses', ['/theses.html']],
+      ['Blog', ['/blog.html']],
+      {% for p in posts %}['Blog: {{ p.title|replace("'", "\\'") }}', ['/{{ p.url }}']],
+      {% endfor %}
+      ['CV (PDF) page views are not counted (files are not pages)', []]
+    ];
+    function get(path) {
+      return fetch(base + encodeURIComponent(path) + '.json')
+        .then(function (r) { return r.ok ? r.json() : { count: '0' }; })
+        .then(function (j) { return parseInt(String(j.count).replace(/\D/g, ''), 10) || 0; })
+        .catch(function () { return 0; });
+    }
+    get('TOTAL').then(function (n) { document.getElementById('total').textContent = n.toLocaleString(); });
+    var tbody = document.getElementById('rows');
+    pages.forEach(function (p) {
+      if (!p[1].length) return;
+      var tr = document.createElement('tr'), td1 = document.createElement('td'), td2 = document.createElement('td');
+      td1.textContent = p[0]; td2.textContent = '…'; tr.appendChild(td1); tr.appendChild(td2); tbody.appendChild(tr);
+      Promise.all(p[1].map(get)).then(function (v) { td2.textContent = v.reduce(function (a, b) { return a + b; }, 0).toLocaleString(); });
+    });
+  })();
+  </script>
+  {% endif %}
+{% endblock %}

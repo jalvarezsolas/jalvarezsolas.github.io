@@ -90,3 +90,8 @@ giscus:
   repo_id: "R_kgDOV6Dp0Q"
   category: "Announcements"
   category_id: "DIC_kwDOV6Dp0c4DL9jl"
+
+# ---------- Visitor counter (GoatCounter) ----------
+# The code you chose when signing up at goatcounter.com (the part before .goatcounter.com).
+# Leave empty to switch counting off. Statistics: /counter.html (unlisted) and the GoatCounter dashboard.
+goatcounter: ""
