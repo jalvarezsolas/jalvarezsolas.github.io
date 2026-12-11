@@ -102,3 +102,8 @@ goatcounter: "jalvarezsolas"
 share:
   link: "https://saco.csic.es/s/J6Z2QAnbDX8A7J9"
   expires: ""          # optional, e.g. "31/03/2027", shown on the page
+
+# ---------- Paper explorers (restricted, hosted on paleoclimate.csic.es/explorers/) ----------
+# Address used by the GitHub copy of the site for the "Explorers" menu item; empty = hidden.
+# The CSIC copy always links to its own explorers/ folder.
+explorers_url: ""

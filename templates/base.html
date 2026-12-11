@@ -27,6 +27,7 @@
         {% if has_talks %}<li><a {% if page == 'talks' %}class="active" {% endif %}href="{{ root }}talks.html">Talks</a></li>{% endif %}
         {% if has_theses %}<li><a {% if page == 'theses' %}class="active" {% endif %}href="{{ root }}theses.html">Theses</a></li>{% endif %}
         <li><a {% if page == 'blog' %}class="active" {% endif %}href="{{ root }}blog.html">Blog</a></li>
+        {% if explorers_url %}<li><a href="{% if target == 'csic' %}{{ root }}{% endif %}{{ explorers_url }}" title="Interactive explorers of papers in preparation (restricted access)">Explorers&nbsp;🔒</a></li>{% endif %}
         <li><a class="cv-link" href="{{ root }}{{ cva_file }}">CV (PDF)</a></li>
       </ul>
     </nav>

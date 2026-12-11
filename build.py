@@ -20,7 +20,10 @@ from markupsafe import Markup, escape
 
 ROOT = Path(__file__).parent
 DATA = ROOT / "data"
-OUT = ROOT / "_site"
+# python build.py                -> _site/       (GitHub Pages, published by GitHub Actions)
+# python build.py --target csic  -> _site_csic/  (paleoclimate.csic.es, uploaded by SFTP)
+TARGET = "csic" if "--target" in sys.argv and sys.argv[sys.argv.index("--target") + 1] == "csic" else "github"
+OUT = ROOT / ("_site_csic" if TARGET == "csic" else "_site")
 PRIVATE = ROOT / "private"
 CVA_MAX_ITEMS = 10        # AEI: max. 10 contributions per Part C section
 CVA_MAX_SUMMARY = 5000    # AEI: Part B max. 5000 characters incl. spaces
@@ -220,6 +223,8 @@ def main():
         has_theses=bool(training.get("tesis") or training.get("en_curso")), root="",
         giscus=profile.get("giscus"),
         goatcounter=profile.get("goatcounter"),
+        target=TARGET,
+        explorers_url=("explorers/" if TARGET == "csic" else profile.get("explorers_url")),
         share=profile.get("share"),
     )
 

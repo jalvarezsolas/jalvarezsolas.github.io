@@ -7,3 +7,4 @@ data/private.yml
 /private/
 # contains titles of unpublished papers: keep off the public repository
 tools/prepare_explorers.sh
+_site_csic/
