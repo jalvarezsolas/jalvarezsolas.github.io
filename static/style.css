@@ -109,13 +109,6 @@ h3 { font-size: 1.05rem; margin: 1.6em 0 0.4em; color: var(--muted); }
   height: 100%;
   object-fit: cover;
   filter: grayscale(100%);
-  opacity: 0;
-  transition: opacity 1.2s ease;
-}
-.intro .portrait img:first-child { opacity: 1; }
-.intro .portrait img.shown { opacity: 1; }
-@media (prefers-reduced-motion: reduce) {
-  .intro .portrait img { transition: none; }
 }
 @media (max-width: 640px) {
   .intro { flex-direction: column; }
